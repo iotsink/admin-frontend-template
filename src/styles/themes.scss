@@ -1,0 +1,551 @@
+// =========================================
+// 多主题系统 - 三种主题变量定义
+// =========================================
+
+// =========================================
+// 1. 科技主题 (Tech/Cyber) - 默认
+// =========================================
+[data-theme="tech"],
+.theme-tech {
+  // 主题色
+  --primary-color: #00d4ff;
+  --success-color: #00ff88;
+  --warning-color: #ffb800;
+  --danger-color: #ff4757;
+  --info-color: #909399;
+
+  // 霓虹科技色
+  --neon-cyan: #00f5ff;
+  --neon-blue: #00d4ff;
+  --neon-purple: #a855f7;
+  --neon-pink: #ff6bd6;
+  --neon-green: #00ff88;
+  --neon-orange: #ff8c00;
+  --neon-yellow: #ffd700;
+  --neon-red: #ff4757;
+  
+  // 科技蓝紫渐变系
+  --tech-blue: #00d4ff;
+  --tech-cyan: #00f5ff;
+  --tech-purple: #8b5cf6;
+  --tech-violet: #a855f7;
+  --tech-pink: #ec4899;
+  --tech-green: #00ff88;
+  --tech-lime: #84cc16;
+  --tech-orange: #ff6b35;
+  --tech-gold: #fbbf24;
+
+  // 渐变色定义
+  --gradient-primary: linear-gradient(135deg, #00d4ff 0%, #8b5cf6 50%, #ec4899 100%);
+  --gradient-secondary: linear-gradient(135deg, #00f5ff 0%, #00ff88 100%);
+  --gradient-accent: linear-gradient(135deg, #ff6bd6 0%, #8b5cf6 100%);
+  
+  // 卡片渐变
+  --gradient-card-blue: linear-gradient(135deg, rgba(0, 212, 255, 0.15) 0%, rgba(139, 92, 246, 0.15) 100%);
+  --gradient-card-purple: linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, rgba(236, 72, 153, 0.15) 100%);
+  --gradient-card-green: linear-gradient(135deg, rgba(0, 255, 136, 0.15) 0%, rgba(0, 212, 255, 0.15) 100%);
+  --gradient-card-orange: linear-gradient(135deg, rgba(255, 107, 53, 0.15) 0%, rgba(255, 215, 0, 0.15) 100%);
+  
+  // 文字渐变
+  --gradient-text-primary: linear-gradient(90deg, #00d4ff, #8b5cf6, #ec4899);
+  --gradient-text-cyber: linear-gradient(90deg, #00f5ff, #00ff88);
+  --gradient-text-sunset: linear-gradient(90deg, #ff6bd6, #ff8c00);
+  
+  // 边框渐变
+  --gradient-border: linear-gradient(135deg, rgba(0, 212, 255, 0.5), rgba(139, 92, 246, 0.5), rgba(236, 72, 153, 0.5));
+  --gradient-border-glow: linear-gradient(135deg, #00d4ff, #8b5cf6, #ec4899, #00ff88);
+
+  // 背景色系
+  --bg-dark: #0a0e27;
+  --bg-darker: #050812;
+  --bg-darkest: #020408;
+  --bg-base: #0a0e27;
+  
+  // 卡片背景（玻璃态）
+  --bg-card: rgba(15, 23, 42, 0.6);
+  --bg-card-hover: rgba(30, 41, 59, 0.7);
+  --bg-card-active: rgba(51, 65, 85, 0.5);
+  
+  // 玻璃态背景
+  --bg-glass: rgba(255, 255, 255, 0.03);
+  --bg-glass-hover: rgba(255, 255, 255, 0.06);
+  --bg-glass-light: rgba(255, 255, 255, 0.08);
+  
+  // 悬浮背景
+  --bg-hover: rgba(0, 212, 255, 0.08);
+  --bg-hover-purple: rgba(139, 92, 246, 0.08);
+  --bg-hover-pink: rgba(236, 72, 153, 0.08);
+
+  // 边框色系
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-color-light: rgba(255, 255, 255, 0.05);
+  --border-color-hover: rgba(0, 212, 255, 0.3);
+  --border-glow: rgba(0, 212, 255, 0.5);
+
+  // 文字色系
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.7);
+  --text-tertiary: rgba(255, 255, 255, 0.5);
+  --text-disabled: rgba(255, 255, 255, 0.3);
+  
+  // 霓虹文字色
+  --text-neon-cyan: #00f5ff;
+  --text-neon-purple: #a855f7;
+  --text-neon-pink: #ff6bd6;
+
+  // 阴影效果
+  --box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  --box-shadow-light: 0 2px 10px rgba(0, 0, 0, 0.3);
+  --box-shadow-heavy: 0 8px 40px rgba(0, 0, 0, 0.5);
+  
+  // 霓虹发光阴影
+  --glow-cyan: 0 0 20px rgba(0, 212, 255, 0.4), 0 0 40px rgba(0, 212, 255, 0.2);
+  --glow-purple: 0 0 20px rgba(139, 92, 246, 0.4), 0 0 40px rgba(139, 92, 246, 0.2);
+  --glow-pink: 0 0 20px rgba(236, 72, 153, 0.4), 0 0 40px rgba(236, 72, 153, 0.2);
+  --glow-green: 0 0 20px rgba(0, 255, 136, 0.4), 0 0 40px rgba(0, 255, 136, 0.2);
+  --glow-orange: 0 0 20px rgba(255, 107, 53, 0.4), 0 0 40px rgba(255, 107, 53, 0.2);
+  
+  // 多彩发光
+  --glow-rainbow: 
+    0 0 10px rgba(0, 212, 255, 0.3),
+    0 0 20px rgba(139, 92, 246, 0.2),
+    0 0 30px rgba(236, 72, 153, 0.1);
+  
+  // 卡片悬浮阴影
+  --card-shadow-hover: 
+    0 10px 40px rgba(0, 0, 0, 0.4),
+    0 0 30px rgba(0, 212, 255, 0.15);
+
+  // 滚动条
+  --scrollbar-thumb: linear-gradient(180deg, var(--neon-cyan), var(--neon-purple));
+  --scrollbar-track: rgba(0, 0, 0, 0.2);
+
+  // Element Plus 覆盖 - 完整版
+  --el-bg-color: var(--bg-card);
+  --el-bg-color-overlay: var(--bg-card);
+  --el-bg-color-page: var(--bg-base);
+  --el-text-color-primary: var(--text-primary);
+  --el-text-color-regular: var(--text-secondary);
+  --el-text-color-secondary: var(--text-tertiary);
+  --el-text-color-placeholder: var(--text-disabled);
+  --el-text-color-disabled: var(--text-disabled);
+  --el-border-color: var(--border-color);
+  --el-border-color-light: var(--border-color-light);
+  --el-border-color-lighter: var(--border-color-light);
+  --el-border-color-extra-light: var(--border-color-light);
+  --el-border-color-dark: var(--border-color);
+  --el-border-color-darker: var(--border-color);
+  
+  // 填充色
+  --el-fill-color: var(--bg-glass);
+  --el-fill-color-light: var(--bg-glass);
+  --el-fill-color-lighter: var(--bg-glass-light);
+  --el-fill-color-extra-light: var(--bg-glass-light);
+  --el-fill-color-dark: var(--bg-glass);
+  --el-fill-color-darker: var(--bg-glass);
+  --el-fill-color-blank: transparent;
+  
+  // 遮罩和弹出层
+  --el-mask-color: rgba(0, 0, 0, 0.7);
+  --el-mask-color-extra-light: rgba(0, 0, 0, 0.4);
+  --el-overlay-color: rgba(0, 0, 0, 0.7);
+  --el-overlay-color-light: rgba(0, 0, 0, 0.5);
+  --el-overlay-color-lighter: rgba(0, 0, 0, 0.3);
+  
+  // 组件背景
+  --el-color-white: var(--bg-card);
+  --el-color-black: var(--text-primary);
+  --el-dialog-bg-color: var(--bg-card);
+  --el-popup-modal-bg-color: rgba(0, 0, 0, 0.7);
+  
+  // 按钮
+  --el-button-bg-color: var(--bg-glass);
+  --el-button-border-color: var(--border-color);
+  --el-button-hover-bg-color: var(--bg-glass-hover);
+  --el-button-hover-border-color: var(--border-color-hover);
+  --el-button-disabled-bg-color: var(--bg-glass);
+  --el-button-disabled-border-color: var(--border-color);
+  
+  // 输入框
+  --el-input-bg-color: var(--bg-glass);
+  --el-input-border-color: var(--border-color);
+  --el-input-hover-border-color: var(--border-color-hover);
+  --el-input-focus-border-color: var(--neon-cyan);
+}
+
+// =========================================
+// 2. 暗黑主题 (Dark)
+// =========================================
+[data-theme="dark"],
+.theme-dark {
+  // 主题色
+  --primary-color: #409eff;
+  --success-color: #67c23a;
+  --warning-color: #e6a23c;
+  --danger-color: #f56c6c;
+  --info-color: #909399;
+
+  // 使用主色作为强调色
+  --neon-cyan: #409eff;
+  --neon-blue: #409eff;
+  --neon-purple: #7c3aed;
+  --neon-pink: #db2777;
+  --neon-green: #67c23a;
+  --neon-orange: #f97316;
+  --neon-yellow: #eab308;
+  --neon-red: #f56c6c;
+  
+  // 暗色系强调色
+  --tech-blue: #409eff;
+  --tech-cyan: #38bdf8;
+  --tech-purple: #7c3aed;
+  --tech-violet: #8b5cf6;
+  --tech-pink: #db2777;
+  --tech-green: #67c23a;
+  --tech-lime: #84cc16;
+  --tech-orange: #f97316;
+  --tech-gold: #eab308;
+
+  // 渐变色定义
+  --gradient-primary: linear-gradient(135deg, #409eff 0%, #7c3aed 100%);
+  --gradient-secondary: linear-gradient(135deg, #38bdf8 0%, #67c23a 100%);
+  --gradient-accent: linear-gradient(135deg, #db2777 0%, #7c3aed 100%);
+  
+  // 卡片渐变 - 更柔和
+  --gradient-card-blue: linear-gradient(135deg, rgba(64, 158, 255, 0.1) 0%, rgba(124, 58, 237, 0.1) 100%);
+  --gradient-card-purple: linear-gradient(135deg, rgba(124, 58, 237, 0.1) 0%, rgba(219, 39, 119, 0.1) 100%);
+  --gradient-card-green: linear-gradient(135deg, rgba(103, 194, 58, 0.1) 0%, rgba(64, 158, 255, 0.1) 100%);
+  --gradient-card-orange: linear-gradient(135deg, rgba(249, 115, 22, 0.1) 0%, rgba(234, 179, 8, 0.1) 100%);
+  
+  // 文字渐变
+  --gradient-text-primary: linear-gradient(90deg, #409eff, #7c3aed);
+  --gradient-text-cyber: linear-gradient(90deg, #38bdf8, #67c23a);
+  --gradient-text-sunset: linear-gradient(90deg, #db2777, #f97316);
+  
+  // 边框渐变
+  --gradient-border: linear-gradient(135deg, rgba(64, 158, 255, 0.3), rgba(124, 58, 237, 0.3));
+  --gradient-border-glow: linear-gradient(135deg, #409eff, #7c3aed, #db2777);
+
+  // 背景色系 - 深灰色调
+  --bg-dark: #1a1a2e;
+  --bg-darker: #16161f;
+  --bg-darkest: #0f0f14;
+  --bg-base: #1a1a2e;
+  
+  // 卡片背景
+  --bg-card: rgba(30, 30, 46, 0.8);
+  --bg-card-hover: rgba(40, 40, 60, 0.9);
+  --bg-card-active: rgba(50, 50, 70, 0.8);
+  
+  // 玻璃态背景
+  --bg-glass: rgba(255, 255, 255, 0.04);
+  --bg-glass-hover: rgba(255, 255, 255, 0.08);
+  --bg-glass-light: rgba(255, 255, 255, 0.1);
+  
+  // 悬浮背景
+  --bg-hover: rgba(64, 158, 255, 0.1);
+  --bg-hover-purple: rgba(124, 58, 237, 0.1);
+  --bg-hover-pink: rgba(219, 39, 119, 0.1);
+
+  // 边框色系
+  --border-color: rgba(255, 255, 255, 0.1);
+  --border-color-light: rgba(255, 255, 255, 0.06);
+  --border-color-hover: rgba(64, 158, 255, 0.4);
+  --border-glow: rgba(64, 158, 255, 0.5);
+
+  // 文字色系
+  --text-primary: #e5e5e5;
+  --text-secondary: rgba(229, 229, 229, 0.75);
+  --text-tertiary: rgba(229, 229, 229, 0.55);
+  --text-disabled: rgba(229, 229, 229, 0.35);
+  
+  // 文字色
+  --text-neon-cyan: #409eff;
+  --text-neon-purple: #7c3aed;
+  --text-neon-pink: #db2777;
+
+  // 阴影效果 - 更柔和
+  --box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  --box-shadow-light: 0 2px 8px rgba(0, 0, 0, 0.2);
+  --box-shadow-heavy: 0 8px 32px rgba(0, 0, 0, 0.35);
+  
+  // 发光阴影 - 更柔和
+  --glow-cyan: 0 0 15px rgba(64, 158, 255, 0.3);
+  --glow-purple: 0 0 15px rgba(124, 58, 237, 0.3);
+  --glow-pink: 0 0 15px rgba(219, 39, 119, 0.3);
+  --glow-green: 0 0 15px rgba(103, 194, 58, 0.3);
+  --glow-orange: 0 0 15px rgba(249, 115, 22, 0.3);
+  
+  // 多彩发光
+  --glow-rainbow: 0 0 15px rgba(64, 158, 255, 0.25);
+  
+  // 卡片悬浮阴影
+  --card-shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.3);
+
+  // 滚动条
+  --scrollbar-thumb: #409eff;
+  --scrollbar-track: rgba(0, 0, 0, 0.2);
+
+  // Element Plus 覆盖 - 完整版
+  --el-bg-color: var(--bg-card);
+  --el-bg-color-overlay: var(--bg-card);
+  --el-bg-color-page: var(--bg-base);
+  --el-text-color-primary: var(--text-primary);
+  --el-text-color-regular: var(--text-secondary);
+  --el-text-color-secondary: var(--text-tertiary);
+  --el-text-color-placeholder: var(--text-disabled);
+  --el-text-color-disabled: var(--text-disabled);
+  --el-border-color: var(--border-color);
+  --el-border-color-light: var(--border-color-light);
+  --el-border-color-lighter: var(--border-color-light);
+  --el-border-color-extra-light: var(--border-color-light);
+  --el-border-color-dark: var(--border-color);
+  --el-border-color-darker: var(--border-color);
+  
+  // 填充色
+  --el-fill-color: var(--bg-glass);
+  --el-fill-color-light: var(--bg-glass);
+  --el-fill-color-lighter: var(--bg-glass-light);
+  --el-fill-color-extra-light: var(--bg-glass-light);
+  --el-fill-color-dark: var(--bg-glass);
+  --el-fill-color-darker: var(--bg-glass);
+  --el-fill-color-blank: transparent;
+  
+  // 遮罩和弹出层
+  --el-mask-color: rgba(0, 0, 0, 0.7);
+  --el-mask-color-extra-light: rgba(0, 0, 0, 0.4);
+  --el-overlay-color: rgba(0, 0, 0, 0.7);
+  --el-overlay-color-light: rgba(0, 0, 0, 0.5);
+  --el-overlay-color-lighter: rgba(0, 0, 0, 0.3);
+  
+  // 组件背景
+  --el-color-white: var(--bg-card);
+  --el-color-black: var(--text-primary);
+  --el-dialog-bg-color: var(--bg-card);
+  --el-popup-modal-bg-color: rgba(0, 0, 0, 0.7);
+  
+  // 按钮
+  --el-button-bg-color: var(--bg-glass);
+  --el-button-border-color: var(--border-color);
+  --el-button-hover-bg-color: var(--bg-glass-hover);
+  --el-button-hover-border-color: var(--border-color-hover);
+  --el-button-disabled-bg-color: var(--bg-glass);
+  --el-button-disabled-border-color: var(--border-color);
+  
+  // 输入框
+  --el-input-bg-color: var(--bg-glass);
+  --el-input-border-color: var(--border-color);
+  --el-input-hover-border-color: var(--border-color-hover);
+  --el-input-focus-border-color: var(--neon-cyan);
+}
+
+// =========================================
+// 3. 明亮主题 (Light)
+// =========================================
+[data-theme="light"],
+.theme-light {
+  // 主题色
+  --primary-color: #409eff;
+  --success-color: #67c23a;
+  --warning-color: #e6a23c;
+  --danger-color: #f56c6c;
+  --info-color: #909399;
+
+  // 使用主色作为强调色
+  --neon-cyan: #0ea5e9;
+  --neon-blue: #409eff;
+  --neon-purple: #8b5cf6;
+  --neon-pink: #ec4899;
+  --neon-green: #22c55e;
+  --neon-orange: #f97316;
+  --neon-yellow: #eab308;
+  --neon-red: #ef4444;
+  
+  // 强调色
+  --tech-blue: #409eff;
+  --tech-cyan: #0ea5e9;
+  --tech-purple: #8b5cf6;
+  --tech-violet: #a855f7;
+  --tech-pink: #ec4899;
+  --tech-green: #22c55e;
+  --tech-lime: #84cc16;
+  --tech-orange: #f97316;
+  --tech-gold: #eab308;
+
+  // 渐变色定义
+  --gradient-primary: linear-gradient(135deg, #409eff 0%, #8b5cf6 100%);
+  --gradient-secondary: linear-gradient(135deg, #0ea5e9 0%, #22c55e 100%);
+  --gradient-accent: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+  
+  // 卡片渐变 - 非常浅的背景
+  --gradient-card-blue: linear-gradient(135deg, rgba(64, 158, 255, 0.08) 0%, rgba(139, 92, 246, 0.08) 100%);
+  --gradient-card-purple: linear-gradient(135deg, rgba(139, 92, 246, 0.08) 0%, rgba(236, 72, 153, 0.08) 100%);
+  --gradient-card-green: linear-gradient(135deg, rgba(34, 197, 94, 0.08) 0%, rgba(64, 158, 255, 0.08) 100%);
+  --gradient-card-orange: linear-gradient(135deg, rgba(249, 115, 22, 0.08) 0%, rgba(234, 179, 8, 0.08) 100%);
+  
+  // 文字渐变
+  --gradient-text-primary: linear-gradient(90deg, #409eff, #8b5cf6);
+  --gradient-text-cyber: linear-gradient(90deg, #0ea5e9, #22c55e);
+  --gradient-text-sunset: linear-gradient(90deg, #ec4899, #f97316);
+  
+  // 边框渐变
+  --gradient-border: linear-gradient(135deg, rgba(64, 158, 255, 0.3), rgba(139, 92, 246, 0.3));
+  --gradient-border-glow: linear-gradient(135deg, #409eff, #8b5cf6, #ec4899);
+
+  // 背景色系 - 明亮色调
+  --bg-dark: #f5f7fa;
+  --bg-darker: #ebeef5;
+  --bg-darkest: #e4e7ed;
+  --bg-base: #f8fafc;
+  
+  // 卡片背景 - 白色
+  --bg-card: rgba(255, 255, 255, 0.9);
+  --bg-card-hover: rgba(255, 255, 255, 1);
+  --bg-card-active: rgba(245, 247, 250, 1);
+  
+  // 玻璃态背景
+  --bg-glass: rgba(255, 255, 255, 0.7);
+  --bg-glass-hover: rgba(255, 255, 255, 0.9);
+  --bg-glass-light: rgba(255, 255, 255, 0.95);
+  
+  // 悬浮背景
+  --bg-hover: rgba(64, 158, 255, 0.08);
+  --bg-hover-purple: rgba(139, 92, 246, 0.08);
+  --bg-hover-pink: rgba(236, 72, 153, 0.08);
+
+  // 边框色系
+  --border-color: rgba(0, 0, 0, 0.08);
+  --border-color-light: rgba(0, 0, 0, 0.05);
+  --border-color-hover: rgba(64, 158, 255, 0.4);
+  --border-glow: rgba(64, 158, 255, 0.3);
+
+  // 文字色系 - 深色文字
+  --text-primary: #1f2937;
+  --text-secondary: #4b5563;
+  --text-tertiary: #6b7280;
+  --text-disabled: #9ca3af;
+  
+  // 强调文字色
+  --text-neon-cyan: #0284c7;
+  --text-neon-purple: #7c3aed;
+  --text-neon-pink: #db2777;
+
+  // 阴影效果 - 浅色阴影
+  --box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --box-shadow-light: 0 2px 8px rgba(0, 0, 0, 0.05);
+  --box-shadow-heavy: 0 8px 32px rgba(0, 0, 0, 0.12);
+  
+  // 发光阴影 - 非常柔和
+  --glow-cyan: 0 0 20px rgba(64, 158, 255, 0.2);
+  --glow-purple: 0 0 20px rgba(139, 92, 246, 0.2);
+  --glow-pink: 0 0 20px rgba(236, 72, 153, 0.2);
+  --glow-green: 0 0 20px rgba(34, 197, 94, 0.2);
+  --glow-orange: 0 0 20px rgba(249, 115, 22, 0.2);
+  
+  // 多彩发光
+  --glow-rainbow: 0 0 20px rgba(64, 158, 255, 0.15);
+  
+  // 卡片悬浮阴影
+  --card-shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.1);
+
+  // 滚动条
+  --scrollbar-thumb: #c0c4cc;
+  --scrollbar-track: #f0f2f5;
+
+  // Element Plus 覆盖 - 完整版（明亮主题）
+  --el-bg-color: var(--bg-card);
+  --el-bg-color-overlay: var(--bg-card);
+  --el-bg-color-page: var(--bg-base);
+  --el-text-color-primary: var(--text-primary);
+  --el-text-color-regular: var(--text-secondary);
+  --el-text-color-secondary: var(--text-tertiary);
+  --el-text-color-placeholder: var(--text-disabled);
+  --el-text-color-disabled: var(--text-disabled);
+  --el-border-color: var(--border-color);
+  --el-border-color-light: var(--border-color-light);
+  --el-border-color-lighter: var(--border-color-light);
+  --el-border-color-extra-light: var(--border-color-light);
+  --el-border-color-dark: var(--border-color);
+  --el-border-color-darker: var(--border-color);
+  
+  // 填充色（明亮主题使用白色系）
+  --el-fill-color: rgba(0, 0, 0, 0.04);
+  --el-fill-color-light: rgba(0, 0, 0, 0.02);
+  --el-fill-color-lighter: rgba(0, 0, 0, 0.01);
+  --el-fill-color-extra-light: rgba(0, 0, 0, 0.005);
+  --el-fill-color-dark: rgba(0, 0, 0, 0.06);
+  --el-fill-color-darker: rgba(0, 0, 0, 0.08);
+  --el-fill-color-blank: white;
+  
+  // 遮罩和弹出层
+  --el-mask-color: rgba(0, 0, 0, 0.5);
+  --el-mask-color-extra-light: rgba(0, 0, 0, 0.3);
+  --el-overlay-color: rgba(0, 0, 0, 0.5);
+  --el-overlay-color-light: rgba(0, 0, 0, 0.3);
+  --el-overlay-color-lighter: rgba(0, 0, 0, 0.2);
+  
+  // 组件背景
+  --el-color-white: white;
+  --el-color-black: var(--text-primary);
+  --el-dialog-bg-color: var(--bg-card);
+  --el-popup-modal-bg-color: rgba(0, 0, 0, 0.5);
+  
+  // 按钮
+  --el-button-bg-color: white;
+  --el-button-border-color: var(--border-color);
+  --el-button-hover-bg-color: var(--bg-glass-hover);
+  --el-button-hover-border-color: var(--border-color-hover);
+  --el-button-disabled-bg-color: var(--bg-glass);
+  --el-button-disabled-border-color: var(--border-color);
+  
+  // 输入框
+  --el-input-bg-color: white;
+  --el-input-border-color: var(--border-color);
+  --el-input-hover-border-color: var(--border-color-hover);
+  --el-input-focus-border-color: var(--primary-color);
+}
+
+// =========================================
+// 通用变量 (所有主题共享)
+// =========================================
+:root {
+  // 间距系统
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+
+  // 圆角系统
+  --border-radius-xs: 4px;
+  --border-radius-sm: 6px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 12px;
+  --border-radius-xl: 16px;
+  --border-radius-2xl: 24px;
+  --border-radius-full: 9999px;
+
+  // 布局变量
+  --header-height: 64px;
+  --sidebar-width: 260px;
+  --sidebar-collapsed-width: 72px;
+
+  // 动画变量
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.5s ease;
+  --transition-bounce: 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  
+  // 模糊效果
+  --blur-sm: blur(4px);
+  --blur-md: blur(8px);
+  --blur-lg: blur(16px);
+  --blur-xl: blur(24px);
+}
+
+// 默认使用科技主题
+:root {
+  @extend [data-theme="tech"];
+}
+

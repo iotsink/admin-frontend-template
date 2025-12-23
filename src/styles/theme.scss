@@ -1,0 +1,713 @@
+// =========================================
+// 炫酷科技主题 - 效果样式
+// =========================================
+
+.tech-theme {
+  background: linear-gradient(135deg, var(--bg-darkest) 0%, var(--bg-dark) 50%, var(--bg-darker) 100%);
+  color: var(--text-primary);
+  min-height: 100vh;
+  position: relative;
+
+  // 背景网格效果
+  &::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+      linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  // =========================================
+  // 玻璃态卡片效果
+  // =========================================
+  .tech-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-xl);
+    backdrop-filter: var(--blur-lg);
+    -webkit-backdrop-filter: var(--blur-lg);
+    transition: all var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+    color: var(--text-secondary);
+
+    // 卡片顶部光泽效果
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.1) 20%,
+        rgba(255, 255, 255, 0.2) 50%,
+        rgba(255, 255, 255, 0.1) 80%,
+        transparent
+      );
+    }
+
+    &:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-color-hover);
+      box-shadow: var(--card-shadow-hover);
+      transform: translateY(-4px);
+    }
+
+    // 标题样式
+    h1, h2, h3, h4, h5, h6 {
+      color: var(--text-primary);
+    }
+
+    // 确保内部 Element Plus 组件使用正确的背景
+    .el-table {
+      background: transparent !important;
+      
+      th.el-table__cell {
+        background: var(--bg-glass) !important;
+      }
+
+      td.el-table__cell {
+        background: transparent !important;
+      }
+    }
+  }
+
+  // 明亮主题下的 tech-card 调整
+  &[data-theme="light"] {
+    .tech-card {
+      &::before {
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(0, 0, 0, 0.03) 20%,
+          rgba(0, 0, 0, 0.05) 50%,
+          rgba(0, 0, 0, 0.03) 80%,
+          transparent
+        );
+      }
+    }
+  }
+
+  // =========================================
+  // 霓虹渐变卡片
+  // =========================================
+  .neon-card {
+    @extend .tech-card;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      background: var(--gradient-border-glow);
+      border-radius: inherit;
+      z-index: -1;
+      opacity: 0;
+      filter: blur(8px);
+      transition: opacity var(--transition-normal);
+    }
+
+    &:hover::after {
+      opacity: 0.5;
+    }
+  }
+
+  // =========================================
+  // 多色卡片变体
+  // =========================================
+  .card-blue {
+    background: var(--gradient-card-blue);
+    border-color: rgba(0, 212, 255, 0.2);
+    
+    &:hover {
+      box-shadow: var(--glow-cyan);
+      border-color: rgba(0, 212, 255, 0.4);
+    }
+  }
+
+  .card-purple {
+    background: var(--gradient-card-purple);
+    border-color: rgba(139, 92, 246, 0.2);
+    
+    &:hover {
+      box-shadow: var(--glow-purple);
+      border-color: rgba(139, 92, 246, 0.4);
+    }
+  }
+
+  .card-green {
+    background: var(--gradient-card-green);
+    border-color: rgba(0, 255, 136, 0.2);
+    
+    &:hover {
+      box-shadow: var(--glow-green);
+      border-color: rgba(0, 255, 136, 0.4);
+    }
+  }
+
+  .card-orange {
+    background: var(--gradient-card-orange);
+    border-color: rgba(255, 107, 53, 0.2);
+    
+    &:hover {
+      box-shadow: var(--glow-orange);
+      border-color: rgba(255, 107, 53, 0.4);
+    }
+  }
+
+  // =========================================
+  // 发光效果
+  // =========================================
+  .glow-effect {
+    position: relative;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: var(--gradient-border-glow);
+      border-radius: inherit;
+      opacity: 0;
+      filter: blur(15px);
+      transition: opacity var(--transition-normal);
+      z-index: -1;
+    }
+
+    &:hover::before {
+      opacity: 0.6;
+      animation: glow-pulse 2s ease-in-out infinite;
+    }
+  }
+
+  @keyframes glow-pulse {
+    0%, 100% {
+      filter: blur(15px);
+      opacity: 0.6;
+    }
+    50% {
+      filter: blur(20px);
+      opacity: 0.8;
+    }
+  }
+
+  // =========================================
+  // 霓虹边框效果
+  // =========================================
+  .neon-border {
+    position: relative;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      padding: 1px;
+      border-radius: inherit;
+      background: var(--gradient-border-glow);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+    }
+  }
+
+  // =========================================
+  // 扫描线动画
+  // =========================================
+  .scan-line {
+    position: relative;
+    overflow: hidden;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: -100%;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(0, 212, 255, 0.1) 40%,
+        rgba(0, 212, 255, 0.3) 50%,
+        rgba(0, 212, 255, 0.1) 60%,
+        transparent
+      );
+      animation: scan 3s linear infinite;
+    }
+  }
+
+  @keyframes scan {
+    0% { top: -100%; }
+    100% { top: 100%; }
+  }
+
+  // =========================================
+  // 彩虹扫描效果
+  // =========================================
+  .rainbow-scan {
+    position: relative;
+    overflow: hidden;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: -100%;
+      left: 0;
+      width: 100%;
+      height: 30%;
+      background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(0, 212, 255, 0.15),
+        rgba(139, 92, 246, 0.15),
+        rgba(236, 72, 153, 0.15),
+        transparent
+      );
+      animation: rainbow-scan 4s linear infinite;
+    }
+  }
+
+  @keyframes rainbow-scan {
+    0% { top: -100%; }
+    100% { top: 200%; }
+  }
+
+  // =========================================
+  // 脉冲动画
+  // =========================================
+  .pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  // =========================================
+  // 呼吸动画
+  // =========================================
+  .breathe {
+    animation: breathe 3s ease-in-out infinite;
+  }
+
+  @keyframes breathe {
+    0%, 100% { 
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% { 
+      transform: scale(1.05);
+      opacity: 0.8;
+    }
+  }
+
+  // =========================================
+  // 渐变文字效果
+  // =========================================
+  .gradient-text {
+    background: var(--gradient-text-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    background-size: 200% auto;
+    animation: gradient-shift 3s ease infinite;
+  }
+
+  .gradient-text-cyber {
+    background: var(--gradient-text-cyber);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-text-sunset {
+    background: var(--gradient-text-sunset);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  @keyframes gradient-shift {
+    0% { background-position: 0% center; }
+    50% { background-position: 100% center; }
+    100% { background-position: 0% center; }
+  }
+
+  // =========================================
+  // 霓虹文字效果
+  // =========================================
+  .neon-text {
+    color: var(--neon-cyan);
+    text-shadow: 
+      0 0 5px var(--neon-cyan),
+      0 0 10px var(--neon-cyan),
+      0 0 20px var(--neon-cyan),
+      0 0 40px var(--neon-cyan);
+  }
+
+  .neon-text-purple {
+    color: var(--neon-purple);
+    text-shadow: 
+      0 0 5px var(--neon-purple),
+      0 0 10px var(--neon-purple),
+      0 0 20px var(--neon-purple),
+      0 0 40px var(--neon-purple);
+  }
+
+  .neon-text-pink {
+    color: var(--neon-pink);
+    text-shadow: 
+      0 0 5px var(--neon-pink),
+      0 0 10px var(--neon-pink),
+      0 0 20px var(--neon-pink),
+      0 0 40px var(--neon-pink);
+  }
+
+  // =========================================
+  // 数据流动画
+  // =========================================
+  .data-flow {
+    position: relative;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        var(--tech-blue),
+        var(--tech-purple),
+        transparent
+      );
+      animation: flow 2.5s linear infinite;
+    }
+  }
+
+  @keyframes flow {
+    0% { left: -100%; }
+    100% { left: 100%; }
+  }
+
+  // =========================================
+  // 彩虹边框动画
+  // =========================================
+  .rainbow-border {
+    position: relative;
+    background: var(--bg-card);
+    border-radius: var(--border-radius-lg);
+    
+    &::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: conic-gradient(
+        from 0deg,
+        var(--neon-cyan),
+        var(--neon-purple),
+        var(--neon-pink),
+        var(--neon-orange),
+        var(--neon-yellow),
+        var(--neon-green),
+        var(--neon-cyan)
+      );
+      border-radius: inherit;
+      z-index: -1;
+      animation: rotate-border 4s linear infinite;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 1px;
+      background: var(--bg-card);
+      border-radius: calc(var(--border-radius-lg) - 1px);
+      z-index: -1;
+    }
+  }
+
+  @keyframes rotate-border {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  // =========================================
+  // 闪烁效果
+  // =========================================
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.1),
+        transparent
+      );
+      animation: shimmer 2s infinite;
+    }
+  }
+
+  @keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+  }
+
+  // =========================================
+  // 悬浮动画
+  // =========================================
+  .float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-15px);
+    }
+  }
+
+  // =========================================
+  // 旋转动画
+  // =========================================
+  .spin-slow {
+    animation: spin 20s linear infinite;
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  // =========================================
+  // 3D 卡片效果
+  // =========================================
+  .card-3d {
+    perspective: 1000px;
+    
+    &:hover {
+      transform: rotateX(5deg) rotateY(-5deg) translateZ(10px);
+    }
+  }
+
+  // =========================================
+  // 渐变按钮
+  // =========================================
+  .btn-gradient {
+    background: var(--gradient-primary);
+    border: none;
+    color: white;
+    font-weight: 600;
+    padding: 12px 24px;
+    border-radius: var(--border-radius-lg);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity var(--transition-normal);
+    }
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--glow-rainbow);
+      
+      &::before {
+        opacity: 1;
+      }
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+
+  // =========================================
+  // 霓虹按钮
+  // =========================================
+  .btn-neon {
+    background: transparent;
+    border: 2px solid var(--neon-cyan);
+    color: var(--neon-cyan);
+    padding: 12px 24px;
+    border-radius: var(--border-radius-lg);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--neon-cyan);
+      opacity: 0;
+      transition: opacity var(--transition-normal);
+    }
+
+    &:hover {
+      color: var(--bg-dark);
+      box-shadow: var(--glow-cyan);
+      
+      &::before {
+        opacity: 1;
+        z-index: -1;
+      }
+    }
+  }
+
+  // =========================================
+  // 图标容器
+  // =========================================
+  .icon-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--border-radius-lg);
+    background: var(--bg-glass);
+    border: 1px solid var(--border-color);
+    transition: all var(--transition-normal);
+
+    &:hover {
+      background: var(--bg-glass-hover);
+      border-color: var(--border-color-hover);
+      box-shadow: var(--glow-cyan);
+    }
+  }
+
+  .icon-box-gradient {
+    @extend .icon-box;
+    background: var(--gradient-card-blue);
+  }
+
+  // =========================================
+  // 进度条
+  // =========================================
+  .progress-bar {
+    height: 8px;
+    background: var(--bg-glass);
+    border-radius: var(--border-radius-full);
+    overflow: hidden;
+    position: relative;
+
+    .progress-fill {
+      height: 100%;
+      background: var(--gradient-primary);
+      border-radius: inherit;
+      transition: width var(--transition-slow);
+      position: relative;
+
+      &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 30px;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3));
+        animation: progress-shine 2s infinite;
+      }
+    }
+  }
+
+  @keyframes progress-shine {
+    0% { opacity: 0; transform: translateX(-100%); }
+    50% { opacity: 1; }
+    100% { opacity: 0; transform: translateX(100%); }
+  }
+
+  // =========================================
+  // 标签样式
+  // =========================================
+  .tag-cyber {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: var(--border-radius-full);
+    font-size: 12px;
+    font-weight: 500;
+    background: var(--gradient-card-blue);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    color: var(--neon-cyan);
+  }
+
+  .tag-success {
+    @extend .tag-cyber;
+    background: var(--gradient-card-green);
+    border-color: rgba(0, 255, 136, 0.3);
+    color: var(--neon-green);
+  }
+
+  .tag-warning {
+    @extend .tag-cyber;
+    background: var(--gradient-card-orange);
+    border-color: rgba(255, 215, 0, 0.3);
+    color: var(--neon-yellow);
+  }
+
+  .tag-danger {
+    @extend .tag-cyber;
+    background: rgba(255, 71, 87, 0.15);
+    border-color: rgba(255, 71, 87, 0.3);
+    color: var(--neon-red);
+  }
+
+  // =========================================
+  // 分隔线
+  // =========================================
+  .divider {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--border-color) 20%,
+      var(--border-color-hover) 50%,
+      var(--border-color) 80%,
+      transparent
+    );
+    margin: var(--spacing-lg) 0;
+  }
+
+  .divider-glow {
+    @extend .divider;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(0, 212, 255, 0.3) 20%,
+      rgba(139, 92, 246, 0.5) 50%,
+      rgba(0, 212, 255, 0.3) 80%,
+      transparent
+    );
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.3);
+  }
+}
